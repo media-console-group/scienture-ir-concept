@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Scienture Holdings, Inc. (Nasdaq: SCNX) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the Scienture Holdings (Nasdaq: SCNX) investor relations page. Not affiliated with Scienture Holdings, Inc.; the official IR site is https://scientureholdings.com/investors.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;600&amp;family=Gantari:wght@400;500;600&amp;family=Ubuntu+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "deep=#012589,accent=#1aa9c0,accent-2=#c2d42f" --strategy committed  (committed)
+     accent   #1aa9c0 oklch(0.676 0.114 212.3)
+     accent-2 #c2d42f oklch(0.829 0.177 116)
+     deep     #012589 oklch(0.328 0.169 263.4)
+     measured: white on --accent-ink 6.90:1, --accent-ink on --paper 6.70:1, --text-mid on --tint 5.66:1 */
+  --H: 263.4; --Hn: 263.4;
+  --accent:        oklch(0.676 0.114 212.3); /* bright: fills on light stock; text only on dark where --check proves >= 4.5; real */
+  --accent-lo:     oklch(0.676 0.114 212.3 / 0.14);
+  --accent-lt:     oklch(0.86 0.091 212.3); /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.328 0.169 263.4); /* REAL royal #012589 (scienture.com mission panel, pixel-sampled): text, links, primary button */ /* TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.211 0.131 264.2); /* REAL navy #000753 (scientureholdings.com top bar): hover */ /* hover */
+  --accent-2:      oklch(0.829 0.177 116); /* real */
+  --accent-2-lt:   oklch(0.86 0.141 116);
+  --accent-2-ink:  oklch(0.46 0.105 116);
+  --ink:           oklch(0.26 0.030 263.4); /* headings */
+  --deep:          oklch(0.328 0.169 263.4); /* REAL royal #012589: committed blue bands */ /* permanently dark band */
+  --deep-2:        oklch(0.211 0.131 264.2); /* REAL navy #000753: financials band, footer */ /* gravest band / footer */
+  --paper:         oklch(0.99 0.004 263.4);
+  --card:          oklch(0.996 0.001 263.4);
+  --tint:          oklch(0.965 0.016 263.4); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.035 263.4); /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.030 263.4);
+  --text-mid:      oklch(0.49 0.030 263.4);
+  --line:          oklch(0.30 0.010 263.4 / 0.13);
+  --line-d:        oklch(0.98 0.009 263.4 / 0.14);
+  /* surface-slot defaults (foundation surface block); retune in surface.css */
+  --sheet-edge:    oklch(0.40 0.069 212.3 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.009 263.4 / 0.05);
+  --serif:         'Funnel Display', system-ui, sans-serif;
+  --sans:          'Gantari', system-ui, sans-serif;
+  --mono:          'Ubuntu Sans Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:nav (computed: the listing chip stops fitting beside logo + burger) */
+@media (max-width:396px){.nav-tick{display:none}}
+/* mc:layer */
+/* ===== Scienture visible layer: magazine-grid, committed royal, Funnel Display / Gantari / Ubuntu Sans Mono ===== */
+:root{ --band-pad:clamp(64px,8vw,112px); --seam-gap:clamp(32px,4.4vw,64px); --teal:var(--accent); --lime:var(--accent-2); }
+body{font-family:var(--sans);color:var(--text)}
+h1,h2,h3{font-family:var(--serif);color:var(--ink);letter-spacing:-.015em}
+h1{font-weight:300;font-size:clamp(2.35rem,4.6vw,3.9rem);line-height:1.04;margin:.35em 0 .45em;text-wrap:balance}
+h2{font-weight:300;font-size:clamp(1.9rem,3.3vw,2.85rem);line-height:1.08;margin:.3em 0 .6em;text-wrap:balance}
+.eyebrow .no{font-family:var(--mono);color:var(--accent-ink);margin-right:.6em;font-weight:500}
+.sec-dark h2,.sec-dark h3{color:#fff}
+.sec-dark .eyebrow .no{color:var(--accent-lt)}
+section p{max-width:62ch}
+
+/* ---- E10 split, one seam, text on the wrap edge ---- */
+.split{display:grid;grid-template-columns:1fr 1fr;padding:0;position:relative;overflow:clip}
+.half{position:relative;min-width:0}
+.half-in{max-width:none;padding:var(--band-pad) var(--seam-gap) var(--band-pad) max(22px,calc(100% - var(--wrap)/2))}
+.split > .half:nth-child(2) > .half-in{padding:var(--band-pad) max(22px,calc(100% - var(--wrap)/2)) var(--band-pad) var(--seam-gap)}
+.half.photo{margin:0;background:var(--deep-2)}
+.half.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.half.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 14px;font:500 .78rem/1.4 var(--mono);color:#fff;background:linear-gradient(to top,oklch(0.18 0.06 263.4 / .82),oklch(0.18 0.06 263.4 / 0))}
+@media (min-width:901px){ .half.photo img{position:absolute;inset:0} }
+.arbli .photo img{object-position:76% 40%}
+.rezenopy .photo img{object-position:50% 40%}
+.investors .photo img{object-position:30% 60%}
+
+/* ---- hero ---- */
+.hero .lead{font-size:clamp(1.05rem,1.35vw,1.2rem);line-height:1.55;color:var(--text)}
+.proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:28px 0 30px;border-top:1px solid var(--tint-2)}
+.proofs div{padding:16px 18px 4px 0}
+.proofs div+div{padding-left:18px;border-left:1px solid var(--tint-2)}
+.proofs dt{font:400 clamp(1.5rem,2.2vw,1.95rem)/1.1 var(--serif);color:var(--accent-ink)}
+.proofs dd{margin:6px 0 0;font-size:.92rem;line-height:1.4;color:var(--text-mid)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:0}
+.field-royal{background-color:var(--deep);color:#fff}
+.stat-in{display:flex;flex-direction:column;justify-content:center;height:100%}
+.mega{font:300 clamp(4.6rem,10vw,8.6rem)/.9 var(--serif);color:#fff;margin:0;letter-spacing:-.04em}
+.mega .approx{color:var(--lime);font-weight:300;margin-right:.04em}
+.mega-cap{margin:14px 0 26px;font-size:1.02rem;line-height:1.45;color:oklch(0.93 0.03 263.4);max-width:34ch}
+.mega-cap .fn a,.dots-fig .fn a{color:var(--accent-lt)}
+.dots-fig{margin:0;max-width:440px}
+.dots{display:block;width:100%;height:auto;overflow:visible}
+.dots .d.a{fill:var(--teal)} .dots .d.r{fill:var(--lime)}
+.dots .dv{font:500 15px var(--mono);fill:#fff}
+.dots .dq{font:400 13px var(--mono);fill:oklch(0.86 0.05 263.4)}
+.dots-fig figcaption{margin-top:14px;font:400 .82rem/1.5 var(--mono);color:oklch(0.90 0.03 263.4)}
+.dots-fig .key{display:inline-flex;align-items:center;gap:7px;margin-right:16px;color:#fff}
+.dots-fig .key::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--teal)}
+.dots-fig .k-r::before{background:var(--lime)}
+.dots-fig .unit{display:block;margin-top:6px}
+/* signature motion: dots REST fully visible; a slow glint walks through them in revenue order */
+.glint-motif{animation:glint-motif 7s var(--ease) infinite;animation-delay:calc(var(--i) * 45ms)}
+@keyframes glint-motif{0%,22%,100%{opacity:1;transform:none}8%{opacity:.45}}
+.dots .d{transform-box:fill-box;transform-origin:center;transition:transform .3s var(--ease)}
+.dots-fig:hover .d.r{transform:scale(1.12)}
+.motif-toggle{align-self:flex-start;margin-top:18px;min-height:44px;padding:0 16px;font:500 .8rem var(--mono);color:#fff;background:transparent;border:1px solid oklch(1 0 0 / .4);border-radius:999px;cursor:pointer}
+.motif-toggle:hover{border-color:#fff}
+
+/* ---- ruled facts ---- */
+.ruled{list-style:none;margin:22px 0 0;padding:0;max-width:62ch}
+.ruled li{display:grid;grid-template-columns:5.4rem 1fr;gap:16px;padding:13px 0;border-top:1px solid var(--line);line-height:1.45}
+.ruled b{font:500 1.05rem var(--mono);color:var(--accent-ink)}
+
+/* ---- results ---- */
+.results{padding:var(--band-pad) 0;color:oklch(0.93 0.03 263.4)}
+.results.sec-dark{background-color:var(--deep-2)}
+.grid12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--seam-gap);align-items:start}
+.rs-intro{grid-column:1 / span 5}
+.rs-table{grid-column:6 / span 7;padding-top:8px}
+.results p{color:oklch(0.91 0.03 263.4)}
+.results .fn a{color:var(--accent-lt)}
+table.fin{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.fin caption{text-align:left;padding:16px 18px 6px;font:500 .8rem var(--mono);color:var(--text-mid)}
+table.fin th,table.fin td{padding:14px 18px;text-align:right;border-top:1px solid var(--line);font-size:1rem;color:var(--text)}
+table.fin th[scope=row],table.fin thead th:first-child{text-align:left}
+table.fin thead th{font:500 .82rem var(--mono);color:var(--text-mid)}
+table.fin thead th:nth-child(2),table.fin tbody td:nth-child(2){color:var(--accent-ink);font-weight:600}
+.table-scroll{border-radius:6px}
+.tnote{font:400 .8rem/1.5 var(--mono);margin:12px 0 0}
+details.fs{margin-top:18px;border-top:1px solid oklch(1 0 0 / .18);padding-top:12px}
+details.fs summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:#fff}
+details.fs ul{margin:8px 0 0;padding-left:1.1em;line-height:1.55}
+details.fs a{color:var(--accent-lt)}
+
+/* ---- pipeline timeline ---- */
+.pipeline{padding:var(--band-pad) 0}
+.pl-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--seam-gap);align-items:end;margin-bottom:44px}
+.pl-head h2{margin-bottom:0}
+.pl-head p{margin:0}
+.timeline{--lbl:300px;position:relative}
+.tl-axis{position:relative;height:26px;margin-left:var(--lbl);border-bottom:1px solid var(--tint-2);font:400 .78rem var(--mono);color:var(--text-mid)}
+.tl-axis span{position:absolute;left:var(--x);bottom:6px;transform:translateX(-50%)}
+.tl-axis span:first-child{transform:none}
+.tl-axis .today{color:var(--accent-ink);font-weight:500}
+.tl-axis .today::after{content:"";position:absolute;left:50%;top:22px;width:1px;height:calc(5 * 72px);background:var(--accent-ink);opacity:.35}
+.tl-rows{list-style:none;margin:0;padding:0}
+.tl-rows li{display:grid;grid-template-columns:var(--lbl) 1fr;grid-template-rows:auto auto;align-items:center;min-height:72px;border-bottom:1px solid var(--line)}
+.tl-name{grid-column:1;grid-row:1;margin:12px 0 0;font-size:.95rem;color:var(--text-mid)}
+.tl-name b{display:block;font:500 1.12rem var(--serif);color:var(--ink)}
+.tl-when{grid-column:1;grid-row:2;margin:2px 0 12px;font:400 .78rem var(--mono);color:var(--text-mid)}
+.tl-track{grid-column:2;grid-row:1 / span 2;align-self:center;display:block;overflow:visible}
+.tl-track .bar{stroke:var(--tint-2);stroke-width:4;stroke-linecap:round}
+.tl-track .pt{fill:var(--paper);stroke:var(--accent-ink);stroke-width:3}
+.tl-rows li.live .bar{stroke:var(--teal)}
+.tl-rows li.live .pt.a{fill:var(--teal);stroke:var(--teal)}
+.tl-rows li.live .pt.b{fill:var(--lime);stroke:var(--accent-2-ink)}
+
+/* ---- leadership ---- */
+.field-lime{background-color:var(--lime);color:var(--deep-2)}
+.pull{margin:0;display:flex;flex-direction:column;justify-content:center;height:100%}
+.pull > p:first-child{font:300 clamp(1.6rem,2.7vw,2.35rem)/1.22 var(--serif);color:var(--deep-2);margin:0;max-width:24ch;letter-spacing:-.01em}
+.pull .cite{margin-top:24px;font:500 .85rem/1.5 var(--mono);color:var(--deep-2);background:none;padding:0}
+.pull .fn a{color:var(--deep-2)}
+.leadership .field-lime .half-in{height:100%}
+.leadership .half-text{color:oklch(0.93 0.03 263.4)}
+.people{list-style:none;margin:8px 0 0;padding:0}
+.people li{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:18px 0;border-top:1px solid oklch(1 0 0 / .16)}
+.people b{display:block;color:#fff;font-size:1.08rem}
+.people .role{display:block;font:500 .8rem var(--mono);color:var(--accent-lt);margin:3px 0 6px}
+.people span:last-child{line-height:1.5}
+.mono-mark{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:600 1rem var(--serif);color:var(--deep-2);background:var(--accent-lt)}
+.board{margin:14px 0 0;padding-top:16px;border-top:1px solid oklch(1 0 0 / .16);font-size:.95rem}
+.leadership .fn a{color:var(--accent-lt)}
+
+/* ---- investors ---- */
+a.arrow{font-weight:600;color:var(--accent-ink);display:inline-flex;min-height:44px;align-items:center}
+a.arrow::after{content:"\2192";margin-left:.5em;transition:transform .25s var(--ease)}
+a.arrow:hover::after{transform:translateX(4px)}
+.investors .cta-row{margin:10px 0 18px}
+.news-h{font:500 .82rem var(--mono);color:var(--text-mid);text-transform:uppercase;letter-spacing:.08em;margin:26px 0 4px}
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:7.2rem 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line);line-height:1.4}
+.news time{font:400 .8rem var(--mono);color:var(--text-mid);padding-top:3px}
+.news a{color:var(--ink);text-decoration:none}
+.news a:hover{color:var(--accent-ink);text-decoration:underline}
+
+/* ---- footer ---- */
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+.foot-mark{height:30px;width:auto}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+.footer-links a{min-height:44px;display:inline-flex;align-items:center}
+.sources-h{font:500 .8rem var(--mono);text-transform:uppercase;letter-spacing:.08em;margin:30px 0 6px}
+.sources{font-size:.85rem;line-height:1.5;padding-left:1.4em}
+.sources li{margin:6px 0}
+.fn.sep::before{content:",";}
+
+/* ---- mobile ---- */
+@media (max-width:900px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .half-in,.split > .half:nth-child(2) > .half-in{padding:56px 22px}
+  .half.photo{aspect-ratio:3/2;max-height:340px}
+  .split.flip > .photo,.leadership .field-lime{order:-1}
+  .hero .field-royal{order:0}
+  .proofs{grid-template-columns:minmax(0,1fr)}
+  .proofs div,.proofs div+div{padding:12px 0;border-left:0;border-top:1px solid var(--tint-2)}
+  .proofs div:first-child{border-top:0}
+  .grid12{grid-template-columns:minmax(0,1fr)}
+  .rs-intro,.rs-table{grid-column:1}
+  .pl-head{grid-template-columns:minmax(0,1fr);gap:8px}
+  .timeline{--lbl:0px}
+  .tl-axis{margin-left:0}
+  .tl-axis .today::after{display:none}
+  .tl-rows li{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 34px}
+  .tl-track{grid-column:1;grid-row:3}
+  .news li,.ruled li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .tl-axis span:nth-child(even):not(.today){display:none}
+}
+
+/* ---- responsive-pass fixes ---- */
+.results .rs-intro p+p{margin-top:1em}
+.tl-axis{margin-top:22px}
+.tl-axis .today{bottom:auto;top:-20px}
+.tl-axis .today::after{top:20px;height:calc(5 * 72px + 26px)}
+.leadership .field-lime .fn a{color:var(--deep-2)}
+body > footer{background-color:var(--deep-2)}
+.sources-wrap{max-width:780px}
+
+/* design pass: the signature carries the hero, so it gets the room */
+.dots-fig{max-width:540px}
+.mega{font-size:clamp(4.2rem,8.4vw,7.4rem)}
+/* mc:surface */
+/* ===== Surface system: the nine-dot lattice, printed at three polarities (ir-build.md 5a) =====
+   Derived from the signature (the logomark's dots, which the hero stacks into revenue). White stock:
+   a head wash plus a printed dot strip along the band foot. Tinted stock: BLIND WHITE dots (polarity
+   flip: white lifts contrast on a tint). Dark stock: the same lattice in negative at .05-.07 alpha.
+   Layer order on light stock: washes FIRST (on top), ink LAST (under). Do not reorder to fix the order.
+   The dot pitch is 24px, the hero figure's pitch. */
+:root{
+  --blind:      oklch(1 0 0 / 0.62);
+  --sheet-neg:  oklch(0.98 0.02 263.4 / 0.07);
+  --dot-ink:    oklch(0.328 0.169 263.4 / 0.10);
+  --pitch:      24px;
+}
+/* white stock: head wash over a printed dot strip at the foot (no glyph sits in the last 64px: band padding is >= 64px) */
+.sec-white{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(to bottom, var(--tint) 0, oklch(0.99 0.004 263.4 / 0) 260px),
+    radial-gradient(circle at center, var(--dot-ink) 0 2px, oklch(1 0 0 / 0) 2.5px);
+  background-size:100% 100%, var(--pitch) var(--pitch);
+  background-position:0 0, calc(50% + 12px) 100%;
+  background-repeat:no-repeat, repeat-x;
+}
+.sec-white.split{background-size:100% 100%, var(--pitch) 64px}
+.pipeline.sec-white{background-size:100% 100%, var(--pitch) 64px}
+/* tinted stock: blind white lattice, fading toward the seam so the copy column reads on bare tint */
+.sec-tint{
+  background-color:var(--tint);
+  background-image:
+    linear-gradient(90deg, oklch(0.965 0.016 263.4 / 0) 0, var(--tint) 70%),
+    radial-gradient(circle at center, var(--blind) 0 2.5px, oklch(1 0 0 / 0) 3px);
+  background-size:100% 100%, var(--pitch) var(--pitch);
+}
+.investors.sec-tint{
+  background-image:
+    linear-gradient(270deg, oklch(0.965 0.016 263.4 / 0) 0, var(--tint) 60%),
+    radial-gradient(circle at center, var(--blind) 0 2.5px, oklch(1 0 0 / 0) 3px);
+}
+/* dark stock (royal): negative lattice under a navy settle at the foot */
+.sec-dark{
+  background-color:var(--deep);
+  background-image:
+    linear-gradient(to bottom, oklch(0.211 0.131 264.2 / 0) 40%, oklch(0.211 0.131 264.2 / .55) 100%),
+    radial-gradient(circle at center, var(--sheet-neg) 0 2px, oklch(1 0 0 / 0) 2.5px);
+  background-size:100% 100%, var(--pitch) var(--pitch);
+}
+/* results: the navy stock, one teal glow behind the table */
+.results.sec-dark{
+  background-color:var(--deep-2);
+  background-image:
+    radial-gradient(60% 70% at 78% 40%, oklch(0.676 0.114 212.3 / .16) 0, oklch(0.676 0.114 212.3 / 0) 70%),
+    radial-gradient(circle at center, var(--sheet-neg) 0 2px, oklch(1 0 0 / 0) 2.5px);
+  background-size:100% 100%, var(--pitch) var(--pitch);
+}
+/* hero royal field: teal rising from the figure's base, lime at the far corner, the logo's two stops */
+.field-royal{
+  background-image:
+    radial-gradient(80% 60% at 30% 100%, oklch(0.676 0.114 212.3 / .30) 0, oklch(0.676 0.114 212.3 / 0) 70%),
+    radial-gradient(50% 45% at 100% 0%, oklch(0.829 0.177 116 / .16) 0, oklch(0.829 0.177 116 / 0) 70%),
+    radial-gradient(circle at center, var(--sheet-neg) 0 2px, oklch(1 0 0 / 0) 2.5px);
+  background-size:100% 100%, 100% 100%, var(--pitch) var(--pitch);
+}
+/* lime statement field: a quiet sheen and the lattice in deep ink at 8% */
+.field-lime{
+  background-image:
+    linear-gradient(135deg, oklch(0.88 0.15 116 / .7) 0, oklch(0.829 0.177 116 / 0) 60%),
+    radial-gradient(circle at center, oklch(0.211 0.131 264.2 / .08) 0 2px, oklch(1 0 0 / 0) 2.5px);
+  background-size:100% 100%, var(--pitch) var(--pitch);
+}
+.table-scroll{background:var(--card)}   /* table cells are transparent; never paint a band behind data */
+@media print{ .sec-white,.sec-tint,.sec-dark,.field-royal,.field-lime{background-image:none}
+  .field-royal,.results.sec-dark{background-color:var(--deep)!important;color:#fff!important} .field-royal *{color:#fff!important} }
+@media (forced-colors:active){ /* background-image dropped: bands fall back to their background-color, text to system colours */ .field-royal,.field-lime{forced-color-adjust:auto} }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with Scienture Holdings, Inc. Official investor relations: <a href="https://scientureholdings.com/investors" target="_blank" rel="noopener">scientureholdings.com</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#main"><span class="nav-logo"><img src="img/logo.svg" alt="Scienture" width="237" height="40"></span><span class="nav-tick">Nasdaq: SCNX</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#arbli">Arbli</a></li>
+        <li><a href="#rezenopy">REZENOPY</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#pipeline">Pipeline</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001382574&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://storage.googleapis.com/vendorgroup-assets/site/53d686d0-8bfd-4d10-87e9-183e1e4b0ceb/2026/09/14/6aa81c65a25f151ebcb8b41d/Scienture_Investor%20Presentation-Sept%2014%202026-%20Final.pdf" target="_blank" rel="noopener">Presentation <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="top" class="split hero sec-white" aria-labelledby="hero-h">
+  <div class="half half-text">
+    <div class="half-in">
+      <p class="eyebrow reveal">Nasdaq: SCNX &middot; Commack, New York</p>
+      <h1 id="hero-h" class="reveal" style="--d:.06s">Improving today&rsquo;s medicines. Two FDA-approved products, both on the market.</h1>
+      <p class="lead reveal" style="--d:.12s">Scienture Holdings develops, commercializes and distributes specialty pharmaceuticals. It sells Arbli&trade;, the first and only FDA-approved oral liquid losartan, and REZENOPY&trade;, the highest-dose FDA-approved naloxone nasal spray in the United States.<sup class="fn"><a href="#fn-1" id="fr-1">1</a></sup></p>
+      <dl class="proofs reveal" style="--d:.18s">
+        <div><dt>$1.25M</dt><dd>Q3 2026 revenue, all from net product sales<sup class="fn"><a href="#fn-2" id="fr-2">2</a></sup></dd></div>
+        <div><dt>81.3%</dt><dd>Q3 2026 gross margin, approximately<sup class="fn"><a href="#fn-1">1</a></sup></dd></div>
+        <div><dt>Aug 2026</dt><dd>REZENOPY launch, joining Arbli (launched Oct 2025)<sup class="fn"><a href="#fn-3" id="fr-3">3</a></sup></dd></div>
+      </dl>
+      <p class="cta-row reveal" style="--d:.24s">
+        <a class="btn btn-primary" href="https://storage.googleapis.com/vendorgroup-assets/site/53d686d0-8bfd-4d10-87e9-183e1e4b0ceb/2026/09/14/6aa81c65a25f151ebcb8b41d/Scienture_Investor%20Presentation-Sept%2014%202026-%20Final.pdf" target="_blank" rel="noopener">View Investor Presentation</a>
+        <a class="btn btn-ghost" href="https://scientureholdings.com/press-releases/post?storyId=6548733694236485&amp;utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=scienture-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">Explore Quarterly Results</a>
+      </p>
+    </div>
+  </div>
+  <div class="half field-royal">
+    <div class="half-in stat-in">
+      <p class="mega reveal"><span class="approx">~</span>265%</p>
+      <p class="mega-cap reveal" style="--d:.08s">sequential revenue growth, Q2 to Q3 2026, as REZENOPY shipped alongside Arbli<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      <figure class="dots-fig reveal" style="--d:.14s" data-viz role="img" aria-labelledby="dots-cap">
+        <svg id="hero-motif" class="dots" viewBox="0 0 478 314" aria-hidden="true" focusable="false"><g class="dots-motif"><circle class="d a glint-motif" cx="28.5" cy="271.5" r="8.5" style="--i:0"/><circle class="d a glint-motif" cx="52.5" cy="271.5" r="8.5" style="--i:1"/><text class="dv" x="20" y="248">$56K</text><text class="dq" x="20" y="304">Q1 2026</text><circle class="d a glint-motif" cx="192.5" cy="271.5" r="8.5" style="--i:2"/><circle class="d a glint-motif" cx="216.5" cy="271.5" r="8.5" style="--i:3"/><circle class="d a glint-motif" cx="240.5" cy="271.5" r="8.5" style="--i:4"/><circle class="d a glint-motif" cx="264.5" cy="271.5" r="8.5" style="--i:5"/><circle class="d a glint-motif" cx="288.5" cy="271.5" r="8.5" style="--i:6"/><circle class="d a glint-motif" cx="192.5" cy="247.5" r="8.5" style="--i:7"/><circle class="d a glint-motif" cx="216.5" cy="247.5" r="8.5" style="--i:8"/><circle class="d a glint-motif" cx="240.5" cy="247.5" r="8.5" style="--i:9"/><circle class="d a glint-motif" cx="264.5" cy="247.5" r="8.5" style="--i:10"/><circle class="d a glint-motif" cx="288.5" cy="247.5" r="8.5" style="--i:11"/><circle class="d a glint-motif" cx="192.5" cy="223.5" r="8.5" style="--i:12"/><circle class="d a glint-motif" cx="216.5" cy="223.5" r="8.5" style="--i:13"/><circle class="d a glint-motif" cx="240.5" cy="223.5" r="8.5" style="--i:14"/><circle class="d a glint-motif" cx="264.5" cy="223.5" r="8.5" style="--i:15"/><text class="dv" x="184" y="200">$344K</text><text class="dq" x="184" y="304">Q2 2026</text><circle class="d a glint-motif" cx="356.5" cy="271.5" r="8.5" style="--i:16"/><circle class="d a glint-motif" cx="380.5" cy="271.5" r="8.5" style="--i:17"/><circle class="d a glint-motif" cx="404.5" cy="271.5" r="8.5" style="--i:18"/><circle class="d a glint-motif" cx="428.5" cy="271.5" r="8.5" style="--i:19"/><circle class="d a glint-motif" cx="452.5" cy="271.5" r="8.5" style="--i:20"/><circle class="d a glint-motif" cx="356.5" cy="247.5" r="8.5" style="--i:21"/><circle class="d a glint-motif" cx="380.5" cy="247.5" r="8.5" style="--i:22"/><circle class="d a glint-motif" cx="404.5" cy="247.5" r="8.5" style="--i:23"/><circle class="d a glint-motif" cx="428.5" cy="247.5" r="8.5" style="--i:24"/><circle class="d a glint-motif" cx="452.5" cy="247.5" r="8.5" style="--i:25"/><circle class="d a glint-motif" cx="356.5" cy="223.5" r="8.5" style="--i:26"/><circle class="d a glint-motif" cx="380.5" cy="223.5" r="8.5" style="--i:27"/><circle class="d a glint-motif" cx="404.5" cy="223.5" r="8.5" style="--i:28"/><circle class="d r glint-motif" cx="428.5" cy="223.5" r="8.5" style="--i:29"/><circle class="d r glint-motif" cx="452.5" cy="223.5" r="8.5" style="--i:30"/><circle class="d r glint-motif" cx="356.5" cy="199.5" r="8.5" style="--i:31"/><circle class="d r glint-motif" cx="380.5" cy="199.5" r="8.5" style="--i:32"/><circle class="d r glint-motif" cx="404.5" cy="199.5" r="8.5" style="--i:33"/><circle class="d r glint-motif" cx="428.5" cy="199.5" r="8.5" style="--i:34"/><circle class="d r glint-motif" cx="452.5" cy="199.5" r="8.5" style="--i:35"/><circle class="d r glint-motif" cx="356.5" cy="175.5" r="8.5" style="--i:36"/><circle class="d r glint-motif" cx="380.5" cy="175.5" r="8.5" style="--i:37"/><circle class="d r glint-motif" cx="404.5" cy="175.5" r="8.5" style="--i:38"/><circle class="d r glint-motif" cx="428.5" cy="175.5" r="8.5" style="--i:39"/><circle class="d r glint-motif" cx="452.5" cy="175.5" r="8.5" style="--i:40"/><circle class="d r glint-motif" cx="356.5" cy="151.5" r="8.5" style="--i:41"/><circle class="d r glint-motif" cx="380.5" cy="151.5" r="8.5" style="--i:42"/><circle class="d r glint-motif" cx="404.5" cy="151.5" r="8.5" style="--i:43"/><circle class="d r glint-motif" cx="428.5" cy="151.5" r="8.5" style="--i:44"/><circle class="d r glint-motif" cx="452.5" cy="151.5" r="8.5" style="--i:45"/><circle class="d r glint-motif" cx="356.5" cy="127.5" r="8.5" style="--i:46"/><circle class="d r glint-motif" cx="380.5" cy="127.5" r="8.5" style="--i:47"/><circle class="d r glint-motif" cx="404.5" cy="127.5" r="8.5" style="--i:48"/><circle class="d r glint-motif" cx="428.5" cy="127.5" r="8.5" style="--i:49"/><circle class="d r glint-motif" cx="452.5" cy="127.5" r="8.5" style="--i:50"/><circle class="d r glint-motif" cx="356.5" cy="103.5" r="8.5" style="--i:51"/><circle class="d r glint-motif" cx="380.5" cy="103.5" r="8.5" style="--i:52"/><circle class="d r glint-motif" cx="404.5" cy="103.5" r="8.5" style="--i:53"/><circle class="d r glint-motif" cx="428.5" cy="103.5" r="8.5" style="--i:54"/><circle class="d r glint-motif" cx="452.5" cy="103.5" r="8.5" style="--i:55"/><circle class="d r glint-motif" cx="356.5" cy="79.5" r="8.5" style="--i:56"/><circle class="d r glint-motif" cx="380.5" cy="79.5" r="8.5" style="--i:57"/><circle class="d r glint-motif" cx="404.5" cy="79.5" r="8.5" style="--i:58"/><circle class="d r glint-motif" cx="428.5" cy="79.5" r="8.5" style="--i:59"/><circle class="d r glint-motif" cx="452.5" cy="79.5" r="8.5" style="--i:60"/><circle class="d r glint-motif" cx="356.5" cy="55.5" r="8.5" style="--i:61"/><circle class="d r glint-motif" cx="380.5" cy="55.5" r="8.5" style="--i:62"/><circle class="d r glint-motif" cx="404.5" cy="55.5" r="8.5" style="--i:63"/><circle class="d r glint-motif" cx="428.5" cy="55.5" r="8.5" style="--i:64"/><circle class="d r glint-motif" cx="452.5" cy="55.5" r="8.5" style="--i:65"/><text class="dv" x="348" y="32">$1.25M</text><text class="dq" x="348" y="304">Q3 2026</text></g></svg>
+        <figcaption id="dots-cap"><span class="key k-a">Arbli</span><span class="key k-r">REZENOPY</span><span class="unit">Each dot is about $25,000 of net product revenue: Q1 2026 $56,325, Q2 $343,639, Q3 $1,254,577 (Arbli $329,783, REZENOPY $924,794).<sup class="fn"><a href="#fn-2">2</a></sup></span></figcaption>
+      </figure>
+      <button class="motif-toggle" type="button" data-motif-toggle aria-pressed="false">Pause animation</button>
+    </div>
+  </div>
+</section>
+
+<section id="arbli" class="split sec-white arbli" aria-labelledby="ar-h">
+  <figure class="half photo">
+    <img src="img/arbli-hero.webp" width="2560" height="800" alt="An older woman and a young boy embrace outdoors, from the Arbli website" loading="lazy">
+    <figcaption>Image from arbli.com. Actor portrayal, not an actual patient.</figcaption>
+  </figure>
+  <div class="half half-text">
+    <div class="half-in">
+      <p class="eyebrow reveal"><span class="no">01</span> Arbli&trade; (losartan potassium) oral suspension</p>
+      <h2 id="ar-h" class="reveal" style="--d:.06s">The first and only FDA-approved oral liquid losartan.</h2>
+      <p class="reveal" style="--d:.12s">Losartan is a widely prescribed blood-pressure medicine with a large, established U.S. market: about 72 million prescriptions and $219 million in sales a year, according to IQVIA data cited by the company.<sup class="fn"><a href="#fn-4" id="fr-4">4</a></sup> Arbli is a ready-to-dispense 10 mg/mL peppermint suspension, stable for 24 months at room temperature, giving patients who have difficulty swallowing tablets an FDA-approved option without pharmacy compounding.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+      <ul class="ruled reveal" style="--d:.18s">
+        <li><b>Oct 2025</b><span> commercial launch, seven months after FDA approval on March 13, 2025<sup class="fn"><a href="#fn-3">3</a></sup></span></li>
+        <li><b>10+</b><span> leading U.S. pediatric hospitals and academic medical centers have added Arbli to their formularies<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+        <li><b>+74%</b><span> Arbli wholesale unit sales, Q3 2026 over Q2<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+        <li><b>3</b><span> issued U.S. patents, listed in the FDA Orange Book, expiring October 7, 2041<sup class="fn"><a href="#fn-3">3</a></sup></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="rezenopy" class="split flip sec-tint rezenopy" aria-labelledby="rz-h">
+  <div class="half half-text">
+    <div class="half-in">
+      <p class="eyebrow reveal"><span class="no">02</span> REZENOPY&trade; (naloxone HCl) nasal spray, 10 mg</p>
+      <h2 id="rz-h" class="reveal" style="--d:.06s">The highest-dose FDA-approved naloxone nasal spray in the U.S.</h2>
+      <p class="reveal" style="--d:.12s">REZENOPY delivers 10 mg of naloxone in a single spray for the emergency treatment of known or suspected opioid overdose. It became commercially available in August 2026, and its initial wholesale shipments generated about $925,000 of net product revenue in the third quarter.<sup class="fn"><a href="#fn-1">1</a></sup> The U.S. naloxone market generated about $140 million in annual sales across 9.8 million units, according to IQVIA data cited by the company.<sup class="fn"><a href="#fn-5" id="fr-5">5</a></sup></p>
+      <ul class="ruled reveal" style="--d:.18s">
+        <li><b>~2,000</b><span> opioid treatment program clinics and addiction treatment centers reachable through an exclusive distribution agreement signed in September 2026<sup class="fn"><a href="#fn-5">5</a></sup></span></li>
+        <li><b>First</b><span> direct-channel orders fulfilled and shipped after the third quarter<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+        <li><b>2</b><span> issued U.S. patents, granted January and May 2026, expiring February 5, 2041<sup class="fn"><a href="#fn-3">3</a></sup></span></li>
+      </ul>
+    </div>
+  </div>
+  <figure class="half photo">
+    <img src="img/rezenopy-device.webp" width="1376" height="768" alt="A clinician in blue gloves holds up a REZENOPY 10 mg nasal spray device" loading="lazy">
+    <figcaption>REZENOPY device. Image from rezenopy.com.</figcaption>
+  </figure>
+</section>
+
+<section id="results" class="sec-dark results" aria-labelledby="rs-h">
+  <div class="wrap grid12">
+    <div class="rs-intro">
+      <p class="eyebrow reveal"><span class="no">03</span> Results</p>
+      <h2 id="rs-h" class="reveal" style="--d:.06s">Revenue has grown in every quarter of 2026.</h2>
+      <p class="reveal" style="--d:.12s">Revenue reached $1.25 million in the third quarter and $1.65 million for the first nine months of 2026, with nine-month gross profit of $1.41 million.<sup class="fn"><a href="#fn-2">2</a></sup> The third-quarter operating loss includes about $0.8 million of FDA fees and a $0.8 million REZENOPY licensing milestone.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      <p class="reveal" style="--d:.18s">Cash, cash equivalents and restricted cash were about $7.8 million on September 30, 2026. Management&rsquo;s stated objective is profitability in 2027.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+    </div>
+    <div class="rs-table reveal" style="--d:.1s">
+      <div class="table-scroll">
+        <table class="fin">
+          <caption>Statement of operations by quarter, 2026, as filed (USD)</caption>
+          <thead><tr><th scope="col">Line</th><th scope="col">Q3 2026</th><th scope="col">Q2 2026</th><th scope="col">Q1 2026</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Revenue</th><td>$1,254,577</td><td>$343,639</td><td>$56,325</td></tr>
+            <tr><th scope="row">Gross profit</th><td>$1,019,949</td><td>$335,779</td><td>$53,850</td></tr>
+            <tr><th scope="row">Operating loss</th><td>($5,723,506)</td><td>($2,699,733)</td><td>($3,509,499)</td></tr>
+            <tr><th scope="row">Net loss</th><td>($6,009,447)</td><td>($2,822,371)</td><td>($3,402,264)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">Sources: Form 10-Q for Q3<sup class="fn"><a href="#fn-2">2</a></sup>; first- and second-quarter results releases filed on Form 8-K.<sup class="fn"><a href="#fn-6" id="fr-6">6</a></sup><sup class="fn sep"><a href="#fn-7" id="fr-7">7</a></sup></p>
+      <details class="fs">
+        <summary>More from the third-quarter 10-Q</summary>
+        <ul>
+          <li>Q3 2026 revenue by product: Arbli $329,783; REZENOPY $924,794. Arbli, first nine months: $729,747.</li>
+          <li>September 30, 2026: cash and cash equivalents $4,747,439; restricted cash $3,030,085.</li>
+          <li>1,787,953 shares of common stock outstanding on November 13, 2026, after a 1-for-25 reverse stock split effective October 5, 2026.</li>
+          <li>Full statements, notes and risk factors: <a href="https://www.sec.gov/Archives/edgar/data/1382574/000149315226051882/0001493152-26-051882-index.htm" target="_blank" rel="noopener">Form 10-Q on EDGAR</a>.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline" class="sec-white pipeline" aria-labelledby="pl-h">
+  <div class="wrap">
+    <div class="pl-head">
+      <div>
+        <p class="eyebrow reveal"><span class="no">04</span> Portfolio</p>
+        <h2 id="pl-h" class="reveal" style="--d:.06s">Two products selling, three more in development.</h2>
+      </div>
+      <p class="reveal" style="--d:.12s">Each pipeline program improves a product that already has a market: a multi-dose self-injection pen for migraine, a biosimilar for hospital cardiovascular use, and a long-acting injection for post-surgical pain. The company sizes the total addressable U.S. markets for the last two at $636 million and $545 million (IQVIA, February 2026). Dates beyond today are the company&rsquo;s projections.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+    </div>
+    <div class="timeline reveal" style="--d:.1s" data-viz>
+      <div class="tl-axis" aria-hidden="true"><span style="--x:0%">2024</span><span style="--x:14.29%">2025</span><span style="--x:28.57%">2026</span><span style="--x:42.86%">2027</span><span style="--x:57.14%">2028</span><span style="--x:71.43%">2029</span><span style="--x:85.71%">2030</span><span class="today" style="--x:41.67%">Today</span></div>
+      <ol class="tl-rows">
+        <li class="live"><p class="tl-name"><b>Arbli</b> Hypertension, oral suspension</p><p class="tl-when">Approved Mar 2025 &middot; launched Oct 2025</p><svg class="tl-track" width="100%" height="40" aria-hidden="true" focusable="false"><line class="bar" x1="16.67%" x2="25%" y1="20" y2="20"/><circle class="pt a" cx="16.67%" cy="20" r="7"/><circle class="pt b" cx="25%" cy="20" r="7"/></svg></li>
+        <li class="live"><p class="tl-name"><b>REZENOPY</b> Opioid overdose, nasal spray</p><p class="tl-when">Approved Apr 2024 &middot; launched Aug 2026</p><svg class="tl-track" width="100%" height="40" aria-hidden="true" focusable="false"><line class="bar" x1="3.57%" x2="36.9%" y1="20" y2="20"/><circle class="pt a" cx="3.57%" cy="20" r="7"/><circle class="pt b" cx="36.9%" cy="20" r="7"/></svg></li>
+        <li><p class="tl-name"><b>SCN-104</b> Migraine, self-injection pen</p><p class="tl-when">NDA Q4 2027 &middot; launch Q2 2028</p><svg class="tl-track" width="100%" height="40" aria-hidden="true" focusable="false"><line class="bar" x1="54.76%" x2="61.9%" y1="20" y2="20"/><circle class="pt a" cx="54.76%" cy="20" r="7"/><circle class="pt b" cx="61.9%" cy="20" r="7"/></svg></li>
+        <li><p class="tl-name"><b>SCN-106</b> Cardiovascular biosimilar, hospital</p><p class="tl-when">BLA Q3 2028 &middot; launch Q2 2029</p><svg class="tl-track" width="100%" height="40" aria-hidden="true" focusable="false"><line class="bar" x1="65.48%" x2="76.19%" y1="20" y2="20"/><circle class="pt a" cx="65.48%" cy="20" r="7"/><circle class="pt b" cx="76.19%" cy="20" r="7"/></svg></li>
+        <li><p class="tl-name"><b>SCN-107</b> Post-surgical pain, long-acting injection</p><p class="tl-when">NDA Q4 2029 &middot; launch Q4 2030</p><svg class="tl-track" width="100%" height="40" aria-hidden="true" focusable="false"><line class="bar" x1="83.33%" x2="97.62%" y1="20" y2="20"/><circle class="pt a" cx="83.33%" cy="20" r="7"/><circle class="pt b" cx="97.62%" cy="20" r="7"/></svg></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="leadership" class="split sec-dark leadership" aria-labelledby="ld-h">
+  <div class="half field-lime">
+    <div class="half-in">
+      <blockquote class="pull reveal">
+        <p>&ldquo;Our third-quarter results demonstrate the accelerating commercial momentum of Scienture as we begin generating meaningful revenue from two FDA-approved pharmaceutical products.&rdquo;</p>
+        <p class="cite">Narasimhan Mani, Ph.D., President, Interim CFO and Co-CEO, November 16, 2026<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      </blockquote>
+    </div>
+  </div>
+  <div class="half half-text">
+    <div class="half-in">
+      <p class="eyebrow reveal"><span class="no">05</span> Leadership</p>
+      <h2 id="ld-h" class="reveal" style="--d:.06s">Leaders who have helped develop and launch Lexapro, Namenda XR and Nucynta ER.</h2>
+      <ul class="people reveal" style="--d:.12s">
+        <li><span class="mono-mark" aria-hidden="true">SH</span><div><b>Shankar Hariharan, Ph.D.</b><span class="role">Executive Chairman and Co-CEO</span><span>More than 35 years in pharmaceuticals, including the development and commercialization of Celexa, Lexapro, Namenda and Megace ES.</span></div></li>
+        <li><span class="mono-mark" aria-hidden="true">NM</span><div><b>Narasimhan Mani, Ph.D., MBA</b><span class="role">President, Co-CEO and Interim CFO</span><span>More than 25 years in the industry, with product development and launches including Ritalin, Morphelan, Namenda XR and Nucynta ER.</span></div></li>
+      </ul>
+      <p class="board reveal" style="--d:.18s">Independent directors: Subbarao Jayanthi, Donald G. Fell and Mayur Doshi.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="investors" class="split sec-tint investors" aria-labelledby="iv-h">
+  <figure class="half photo">
+    <img src="img/rezenopy-carton.webp" width="1536" height="1024" alt="A REZENOPY 10 mg carton and two nasal spray devices on a pharmacy counter" loading="lazy">
+    <figcaption>REZENOPY carton and devices. Image from rezenopy.com.</figcaption>
+  </figure>
+  <div class="half half-text">
+    <div class="half-in">
+      <p class="eyebrow reveal"><span class="no">06</span> Investors</p>
+      <h2 id="iv-h" class="reveal" style="--d:.06s">Go deeper with Scienture.</h2>
+      <p class="cta-row reveal" style="--d:.1s">
+        <a class="btn btn-primary" href="https://storage.googleapis.com/vendorgroup-assets/site/53d686d0-8bfd-4d10-87e9-183e1e4b0ceb/2026/09/14/6aa81c65a25f151ebcb8b41d/Scienture_Investor%20Presentation-Sept%2014%202026-%20Final.pdf" target="_blank" rel="noopener">View Investor Presentation</a>
+        <a class="btn btn-ghost" href="https://scientureholdings.com/press-releases/post?storyId=6548733694236485&amp;utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=scienture-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener">Explore Quarterly Results</a>
+      </p>
+      <p class="reveal" style="--d:.14s"><a class="arrow" href="https://scientureholdings.com/email-alerts?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=scienture-ir-2026-12&amp;utm_content=alerts" target="_blank" rel="noopener">Get press releases and SEC filings by email</a><br><a class="arrow" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001382574&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a><br>Investor relations: <a href="mailto:HoldingsIR@scienture.com">HoldingsIR@scienture.com</a></p>
+      <h3 class="news-h reveal" style="--d:.16s">Recent news</h3>
+      <ol class="news reveal" style="--d:.18s">
+        <li><time datetime="2026-11-16">Nov 16, 2026</time><a href="https://scientureholdings.com/press-releases/post?storyId=6548733694236485&amp;utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=scienture-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">SCIENTURE Reports Q3 2026 Results with Approximately 265% Sequential Revenue Growth Driven by the Commercial Launch of REZENOPY</a></li>
+        <li><time datetime="2026-10-22">Oct 22, 2026</time><a href="https://scientureholdings.com/press-releases/post?storyId=7641113319984366&amp;utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=scienture-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">SCIENTURE Issues Shareholder Letter Highlighting Sequential Revenue Growth, Two FDA-Approved Commercial Products, and Continued Progress Toward Profitability in 2027</a></li>
+        <li><time datetime="2026-10-02">Oct 2, 2026</time><a href="https://scientureholdings.com/press-releases/post?storyId=4585679953552620&amp;utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=scienture-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">SCIENTURE Announces Arbli Added to Formularies at Three Leading U.S. Pediatric Academic Medical Centers and Hospitals</a></li>
+        <li><time datetime="2026-09-22">Sep 22, 2026</time><a href="https://scientureholdings.com/press-releases/post?storyId=5740501519380154&amp;utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=scienture-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">SCIENTURE Expands Commercial Reach of REZENOPY to Addiction Treatment Centers through an Agreement with a Distribution Partner</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+<div class="foot-top">
+  <p class="foot-brand"><img class="foot-mark" src="img/logo-white.svg" width="177" height="30" alt="Scienture"></p>
+  <p class="footer-links"><a href="https://scientureholdings.com/investors?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=scienture-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Official investor relations</a><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001382574&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a><a href="https://scientureholdings.com/email-alerts?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=scienture-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Email alerts</a><a href="https://www.arbli.com/" target="_blank" rel="noopener">arbli.com</a><a href="https://rezenopy.com/" target="_blank" rel="noopener">rezenopy.com</a></p>
+</div>
+<div class="sources-wrap">
+<p class="sources-h">Sources</p>
+<ol class="sources">
+  <li id="fn-1"><a href="https://scientureholdings.com/press-releases/post?storyId=6548733694236485" target="_blank" rel="noopener">&ldquo;SCIENTURE Reports Q3 2026 Results with Approximately 265% Sequential Revenue Growth Driven by the Commercial Launch of REZENOPY&rdquo;</a>, press release, Nov 16, 2026 (furnished as Exhibit 99.1 to a <a href="https://www.sec.gov/Archives/edgar/data/1382574/000149315226053245/0001493152-26-053245-index.htm" target="_blank" rel="noopener">Form 8-K</a>): sequential growth, gross margin, REZENOPY launch and shipments, formulary placements, unit growth, the distribution channel, Q3 operating-loss items, cash, the 2027 objective, the Mani quote</li>
+  <li id="fn-2"><a href="https://www.sec.gov/Archives/edgar/data/1382574/000149315226051882/0001493152-26-051882-index.htm" target="_blank" rel="noopener">Form 10-Q for the quarter ended September 30, 2026</a>, filed Nov 16, 2026: third-quarter and nine-month statement of operations, revenue by product, cash and restricted cash, shares outstanding, the reverse stock split</li>
+  <li id="fn-3"><a href="https://storage.googleapis.com/vendorgroup-assets/site/53d686d0-8bfd-4d10-87e9-183e1e4b0ceb/2026/09/14/6aa81c65a25f151ebcb8b41d/Scienture_Investor%20Presentation-Sept%2014%202026-%20Final.pdf" target="_blank" rel="noopener">Scienture Holdings corporate presentation, September 2026</a>: product profiles, FDA approval and launch dates, patents, pipeline programs, projected submission and launch dates, market sizes, leadership and directors</li>
+  <li id="fn-4"><a href="https://scientureholdings.com/press-releases/post?storyId=4585679953552620" target="_blank" rel="noopener">&ldquo;SCIENTURE Announces Arbli Added to Formularies at Three Leading U.S. Pediatric Academic Medical Centers and Hospitals&rdquo;</a>, press release, Oct 2, 2026: U.S. losartan market (IQVIA MAT April 2026)</li>
+  <li id="fn-5"><a href="https://scientureholdings.com/press-releases/post?storyId=5740501519380154" target="_blank" rel="noopener">&ldquo;SCIENTURE Expands Commercial Reach of REZENOPY to Addiction Treatment Centers through an Agreement with a Distribution Partner&rdquo;</a>, press release, Sep 22, 2026: the agreement, its network, U.S. naloxone market (IQVIA MAT July 2026)</li>
+  <li id="fn-6">First-quarter 2026 results release, furnished as Exhibit 99.1 to a <a href="https://www.sec.gov/Archives/edgar/data/1382574/000149315226025062/0001493152-26-025062-index.htm" target="_blank" rel="noopener">Form 8-K filed May 22, 2026</a>: Q1 2026 statement of operations</li>
+  <li id="fn-7">Second-quarter 2026 results release, furnished as Exhibit 99.1 to a <a href="https://www.sec.gov/Archives/edgar/data/1382574/000149315226039474/0001493152-26-039474-index.htm" target="_blank" rel="noopener">Form 8-K filed Aug 20, 2026</a>: Q2 2026 statement of operations</li>
+</ol>
+</div>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official Scienture Holdings investor relations website. It is not affiliated with, endorsed by, or maintained by Scienture Holdings, Inc. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://scientureholdings.com/investors">scientureholdings.com</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the company's ability to raise additional capital and to continue as a going concern, which its Form 10-K for 2025 and its Form 10-Q for the quarter ended September 30, 2026 say is subject to substantial doubt; market adoption, payor coverage and pricing for Arbli and REZENOPY; reliance on wholesalers, distribution partners and third-party manufacturers; the timing and outcome of development and FDA submissions for SCN-104, SCN-106 and SCN-107; its secured notes and dilution from future financings; continued listing on Nasdaq; and the protection of its intellectual property. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote. Figures are from Scienture Holdings' Form 10-Q for the quarter ended September 30, 2026, its earnings releases for the first three quarters of 2026, its investor presentation dated September 2026, and press releases through November 16, 2026, the latest available when this page was built.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+</body>
+</html>
